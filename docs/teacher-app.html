@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Teacher &amp; Principal App</title>
+    <meta name="theme-color" content="#5b21b6" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Teacher App" />
+    <link rel="manifest" href="./manifest-teacher.webmanifest" />
+    <link rel="icon" type="image/png" href="./teacher-icon-192.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/teacherApp-DzalF66j.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/ErrorBoundary-olwzO7qg.js">
+    <link rel="modulepreload" crossorigin href="./assets/search-CdBH5_gI.js">
+    <link rel="modulepreload" crossorigin href="./assets/message-circle-B3vwEgn7.js">
+    <link rel="modulepreload" crossorigin href="./assets/trash-2-hzal1hu9.js">
+    <link rel="modulepreload" crossorigin href="./assets/MarksheetModules-C3hAPCsI.js">
+    <link rel="modulepreload" crossorigin href="./assets/FeeModules-CVCbqqXp.js">
+    <link rel="modulepreload" crossorigin href="./assets/user-D9M24k19.js">
+    <link rel="modulepreload" crossorigin href="./assets/phone-DXUbKKsT.js">
+    <link rel="modulepreload" crossorigin href="./assets/smartphone-B6nW3AMD.js">
+    <link rel="modulepreload" crossorigin href="./assets/usePWAInstall-Bhixd3sa.js">
+    <link rel="stylesheet" crossorigin href="./assets/ErrorBoundary-CS5NBEPh.css">
+  </head>
+  <body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+    <div id="root"></div>
+    <script>
+      (function () {
+        var mod = document.querySelector('script[type="module"][src^="/src/"]');
+        if (!mod) return;
+        var loc = window.location;
+        var p = loc.pathname || '';
+        if (p.indexOf('/docs/') !== -1) return;
+        var last = p.split('/').pop() || '';
+        var isFile = /\.[a-z0-9]+$/i.test(last);
+        var page = isFile ? last : 'index.html';
+        var dir = p.endsWith('/') ? p : (isFile ? p.replace(/[^/]*$/, '') : p + '/');
+        var go = function () {
+          var target = loc.protocol === 'file:' ? './docs/' + page : dir + 'docs/' + page;
+          loc.replace(target + loc.search + loc.hash);
+        };
+        if (loc.protocol === 'file:' || loc.hostname.endsWith('.github.io')) {
+          go();
+          return;
+        }
+        mod.addEventListener('error', go);
+      })();
+    </script>
+  </body>
+</html>

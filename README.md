@@ -2,18 +2,18 @@
 
 Ready to open directly on **GitHub Pages (Deploy from a branch)**, Vercel, Netlify, or local preview.
 
-## 1. GitHub Pages — Deploy from a Branch (Easiest, Zero Secrets Needed)
+## 1. GitHub Pages — Deploy from a Branch (Zero Actions, Zero Secrets)
 
 Every `npm run build` automatically mirrors the compiled static site into the **`docs/`** folder (including `.nojekyll` and relative `./` paths).
 
 1. Go to your GitHub repository → **Settings** → **Pages**.
-2. Under **Build and deployment → Source**, keep **Deploy from a branch**.
-3. Choose branch **`main`** and folder **`/docs`** (or even **`/(root)`** — root pages automatically forward to `docs/` on GitHub Pages) and click **Save**.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+3. Select branch **`main`** and folder **`/docs`** (or **`/(root)`** — root pages automatically forward to `docs/` on GitHub Pages), then click **Save**.
 
-## 2. Optional: GitHub Actions / Vercel / Netlify
+## 2. Vercel / Netlify
 
-- **GitHub Actions:** Choose **Source: GitHub Actions** to use `.github/workflows/deploy-pages.yml` (add `VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY` in Actions Secrets).
-- **Vercel / Netlify:** Build command `npm run build`, output directory `dist`.
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
 
 ## 3. Run Locally After Downloading
 

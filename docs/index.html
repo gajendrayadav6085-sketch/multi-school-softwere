@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apna School — Multi School Management System</title>
+    <meta
+      name="description"
+      content="Welcome to Apna School Management System. Complete multi-school SaaS platform for admissions, classes, teachers, salaries, exams, marksheets, fees, and A4 printing."
+    />
+    <meta property="og:title" content="Apna School — Multi School Management System" />
+    <meta
+      property="og:description"
+      content="Complete multi-school SaaS management platform with student, teacher, fee, salary, examination, and marksheet modules."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/apna_school_logo_1798421141647-BqslShuy.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/jpeg" href="./assets/apna_school_logo_1798421141647-BqslShuy.jpg" />
+    <link rel="shortcut icon" type="image/jpeg" href="./assets/apna_school_logo_1798421141647-BqslShuy.jpg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/main-BudLRdmD.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/ErrorBoundary-olwzO7qg.js">
+    <link rel="modulepreload" crossorigin href="./assets/search-CdBH5_gI.js">
+    <link rel="modulepreload" crossorigin href="./assets/message-circle-B3vwEgn7.js">
+    <link rel="modulepreload" crossorigin href="./assets/trash-2-hzal1hu9.js">
+    <link rel="modulepreload" crossorigin href="./assets/MarksheetModules-C3hAPCsI.js">
+    <link rel="modulepreload" crossorigin href="./assets/FeeModules-CVCbqqXp.js">
+    <link rel="modulepreload" crossorigin href="./assets/user-check-BboOy252.js">
+    <link rel="modulepreload" crossorigin href="./assets/BarChart-CyAv-Vbl.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-BLLo78am.js">
+    <link rel="modulepreload" crossorigin href="./assets/external-link-DHauKLvV.js">
+    <link rel="modulepreload" crossorigin href="./assets/SchoolAdminShell-6z5KII6p.js">
+    <link rel="modulepreload" crossorigin href="./assets/eye-off-BQESsMGG.js">
+    <link rel="modulepreload" crossorigin href="./assets/shield-check-lfR8hWHx.js">
+    <link rel="modulepreload" crossorigin href="./assets/AuthViews-C750-YQ-.js">
+    <link rel="modulepreload" crossorigin href="./assets/SuperAdminDashboard-DvJomcgI.js">
+    <link rel="modulepreload" crossorigin href="./assets/phone-DXUbKKsT.js">
+    <link rel="modulepreload" crossorigin href="./assets/smartphone-B6nW3AMD.js">
+    <link rel="modulepreload" crossorigin href="./assets/SchoolWebsiteView-Cm7sXZVY.js">
+    <link rel="stylesheet" crossorigin href="./assets/ErrorBoundary-CS5NBEPh.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+    <div id="root"></div>
+    <script>
+      (function () {
+        var mod = document.querySelector('script[type="module"][src^="/src/"]');
+        if (!mod) return;
+        var loc = window.location;
+        var p = loc.pathname || '';
+        if (p.indexOf('/docs/') !== -1) return;
+        var last = p.split('/').pop() || '';
+        var isFile = /\.[a-z0-9]+$/i.test(last);
+        var page = isFile ? last : 'index.html';
+        var dir = p.endsWith('/') ? p : (isFile ? p.replace(/[^/]*$/, '') : p + '/');
+        var go = function () {
+          var target = loc.protocol === 'file:' ? './docs/' + page : dir + 'docs/' + page;
+          loc.replace(target + loc.search + loc.hash);
+        };
+        if (loc.protocol === 'file:' || loc.hostname.endsWith('.github.io')) {
+          go();
+          return;
+        }
+        mod.addEventListener('error', go);
+      })();
+    </script>
+  </body>
+</html>
