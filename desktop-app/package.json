@@ -1,0 +1,34 @@
+{
+  "name": "apna-school-admin-desktop",
+  "version": "1.0.0",
+  "description": "Windows Desktop Software opening directly to Apna School Admin Login",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.apnaschool.admin.desktop",
+    "productName": "Apna School Admin",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Apna-School-Admin-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Apna School Admin"
+    }
+  }
+}

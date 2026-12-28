@@ -1,0 +1,17 @@
+{
+  "id": "/teacher-app.html",
+  "name": "Teacher & Principal App",
+  "short_name": "Teacher App",
+  "description": "Dedicated Teacher and Principal mobile app for students, notices, fees, and marksheets.",
+  "start_url": "/teacher-app.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f3ff",
+  "theme_color": "#5b21b6",
+  "icons": [
+    { "src": "/teacher-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/teacher-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

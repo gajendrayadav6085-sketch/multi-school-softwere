@@ -1,0 +1,16 @@
+{
+  "id": "/school-login.html",
+  "name": "School Admin Software",
+  "short_name": "School Admin",
+  "description": "Direct School Admin Login desktop software. Opens straight to school login without public landing page.",
+  "start_url": "/school-login.html",
+  "scope": "/school-login.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    { "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
