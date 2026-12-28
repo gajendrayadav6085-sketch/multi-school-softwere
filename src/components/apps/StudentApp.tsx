@@ -116,8 +116,8 @@ export function StudentApp({
   const sampleStudent = data.students[0];
   const schoolName = school.website?.seoTitle?.trim() || school.profile.schoolName;
   const websiteHref = school.website?.slug
-    ? `/school-website.html?school=${encodeURIComponent(school.website.slug)}`
-    : '/index.html';
+    ? `./school-website.html?school=${encodeURIComponent(school.website.slug)}`
+    : './index.html';
 
   // Login Screen
   if (!student) {

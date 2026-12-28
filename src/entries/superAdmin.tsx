@@ -24,6 +24,7 @@ import {
 import { ConfirmDialog, ToastContainer } from '../components/common/UI';
 import { LoginView } from '../components/auth/AuthViews';
 import { SuperAdminDashboard } from '../components/superadmin/SuperAdminDashboard';
+import { ErrorBoundary } from '../components/common/ErrorBoundary';
 
 const ONCE_ROLE_KEY = 'apna_once_login_role';
 const ONCE_SCHOOL_KEY = 'apna_once_login_school';
@@ -88,13 +89,13 @@ function SuperAdminPage() {
             } catch {
               // ignore
             }
-            window.location.href = '/school-admin.html';
+            window.location.href = './school-admin.html';
           }}
           onBackHome={() => {
-            window.location.href = '/index.html';
+            window.location.href = './index.html';
           }}
           onCreateAccount={() => {
-            window.location.href = '/register.html';
+            window.location.href = './register.html';
           }}
         />
         <ToastContainer toasts={toasts} onDismiss={(id) => setToasts((p) => p.filter((t) => t.id !== id))} />
@@ -142,16 +143,16 @@ function SuperAdminPage() {
           } catch {
             // ignore
           }
-          window.location.href = '/school-admin.html?preview=1';
+          window.location.href = './school-admin.html?preview=1';
         }}
         onOpenSchoolWebsite={(schoolId) => {
           const sch = schools.find((s) => s.id === schoolId);
           const slug = sch?.website?.slug || schoolId;
-          window.location.href = `/school-website.html?school=${encodeURIComponent(slug)}`;
+          window.location.href = `./school-website.html?school=${encodeURIComponent(slug)}`;
         }}
         onLogout={() => {
           setAuthed(false);
-          window.location.href = '/login.html';
+          window.location.href = './login.html';
         }}
         onToast={pushToast}
         onConfirm={setConfirmState}
@@ -162,4 +163,8 @@ function SuperAdminPage() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(<SuperAdminPage />);
+createRoot(document.getElementById('root')!).render(
+  <ErrorBoundary>
+    <SuperAdminPage />
+  </ErrorBoundary>
+);

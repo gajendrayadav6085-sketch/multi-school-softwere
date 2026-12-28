@@ -4,11 +4,11 @@ import {
   SchoolWorkspaceData,
 } from '../types';
 
-export const APNA_SCHOOL_LOGO = '/src/assets/images/apna_school_logo_1798421141647.jpg';
-export const HERO_BG_IMAGE = '/src/assets/images/hero_school_dashboard_1798419892658.jpg';
-export const DEMO_CREST_LOGO = '/src/assets/images/school_crest_badge_1798419890667.jpg';
-export const DEMO_PRINCIPAL_AVATAR = '/src/assets/images/avatar_principal_demo_1798419891567.jpg';
-export const DEMO_STUDENT_AVATAR = '/src/assets/images/avatar_student_sample_1798419893454.jpg';
+export const APNA_SCHOOL_LOGO = './src/assets/images/apna_school_logo_1798421141647.jpg';
+export const HERO_BG_IMAGE = './src/assets/images/hero_school_dashboard_1798419892658.jpg';
+export const DEMO_CREST_LOGO = './src/assets/images/school_crest_badge_1798419890667.jpg';
+export const DEMO_PRINCIPAL_AVATAR = './src/assets/images/avatar_principal_demo_1798419891567.jpg';
+export const DEMO_STUDENT_AVATAR = './src/assets/images/avatar_student_sample_1798419893454.jpg';
 
 export const DEFAULT_GRADE_RULES: GradeRule[] = [
   { id: 'g1', grade: 'A+', minPercent: 90, maxPercent: 100, remark: 'Outstanding' },

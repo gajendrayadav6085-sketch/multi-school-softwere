@@ -26,6 +26,7 @@ import {
 } from '../utils/cloudSync';
 import { SchoolWebsiteView } from '../components/school/SchoolWebsiteView';
 import { ToastContainer } from '../components/common/UI';
+import { ErrorBoundary } from '../components/common/ErrorBoundary';
 
 function SchoolWebsitePage() {
   const [schools, setSchools] = useState(loadSchools);
@@ -71,7 +72,7 @@ function SchoolWebsitePage() {
       <div className="min-h-screen flex items-center justify-center p-6 text-center bg-slate-50">
         <div>
           <h1 className="font-display text-2xl font-bold">School Website Not Found</h1>
-          <a href="/index.html" className="mt-4 inline-block px-5 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-semibold">
+          <a href="./index.html" className="mt-4 inline-block px-5 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-semibold">
             Back to Home
           </a>
         </div>
@@ -132,7 +133,7 @@ function SchoolWebsitePage() {
           }));
         }}
         onBack={() => {
-          window.location.href = '/index.html';
+          window.location.href = './index.html';
         }}
         onToast={pushToast}
       />
@@ -141,4 +142,8 @@ function SchoolWebsitePage() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(<SchoolWebsitePage />);
+createRoot(document.getElementById('root')!).render(
+  <ErrorBoundary>
+    <SchoolWebsitePage />
+  </ErrorBoundary>
+);

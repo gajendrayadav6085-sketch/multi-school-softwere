@@ -119,8 +119,8 @@ export function TeacherApp({
   const normalizePhone = (p: string) => p.replace(/\D/g, '').slice(-10);
   const schoolName = school.website?.seoTitle?.trim() || school.profile.schoolName;
   const websiteHref = school.website?.slug
-    ? `/school-website.html?school=${encodeURIComponent(school.website.slug)}`
-    : '/index.html';
+    ? `./school-website.html?school=${encodeURIComponent(school.website.slug)}`
+    : './index.html';
 
   const currentTeacher: Teacher | null = useMemo(() => {
     if (session?.role !== 'teacher') return null;

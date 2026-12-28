@@ -15,6 +15,7 @@ import {
   subscribeToWorkspace,
 } from '../utils/cloudSync';
 import { StudentApp } from '../components/apps/StudentApp';
+import { ErrorBoundary } from '../components/common/ErrorBoundary';
 
 function StudentAppEntry() {
   const [schools, setSchools] = useState(loadSchools);
@@ -55,7 +56,7 @@ function StudentAppEntry() {
       <div className="min-h-screen flex items-center justify-center p-6 text-center bg-slate-100">
         <div>
           <h1 className="font-display text-xl font-bold">School Not Found</h1>
-          <a href="/index.html" className="mt-4 inline-block px-4 py-2 rounded-lg bg-blue-700 text-white text-sm font-semibold">
+          <a href="./index.html" className="mt-4 inline-block px-4 py-2 rounded-lg bg-blue-700 text-white text-sm font-semibold">
             Back Home
           </a>
         </div>
@@ -66,4 +67,8 @@ function StudentAppEntry() {
   return <StudentApp school={school} data={workspaces[school.id] || createEmptyWorkspace()} />;
 }
 
-createRoot(document.getElementById('root')!).render(<StudentAppEntry />);
+createRoot(document.getElementById('root')!).render(
+  <ErrorBoundary>
+    <StudentAppEntry />
+  </ErrorBoundary>
+);

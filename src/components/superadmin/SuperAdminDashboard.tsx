@@ -1100,8 +1100,8 @@ export function SuperAdminDashboard({
           {activeTab === 'desktop' && (() => {
             const directLoginUrl =
               typeof window !== 'undefined'
-                ? `${window.location.origin}/school-login.html`
-                : '/school-login.html';
+                ? new URL('./school-login.html', window.location.href).href
+                : './school-login.html';
 
             const downloadFile = (filename: string, content: string, mime: string) => {
               const blob = new Blob([content], { type: mime });
@@ -1155,7 +1155,7 @@ export function SuperAdminDashboard({
                       </p>
                     </div>
                     <a
-                      href="/school-login.html"
+                      href="./school-login.html"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold shrink-0"
@@ -1251,7 +1251,7 @@ export function SuperAdminDashboard({
                         </p>
                       </div>
                       <a
-                        href="/school-login.html"
+                        href="./school-login.html"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold"

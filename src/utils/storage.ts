@@ -15,8 +15,9 @@ const LEGACY_SCHOOLS_KEY = 'apna_school_demo_schools_v1';
 const LEGACY_WORKSPACES_KEY = 'apna_school_demo_workspaces_v1';
 
 export function getPageUrl(page: string, params?: Record<string, string>): string {
+  const cleanPage = page.replace(/^\/+/, '');
   const qs = params ? new URLSearchParams(params).toString() : '';
-  return `/${page}${qs ? `?${qs}` : ''}`;
+  return `./${cleanPage}${qs ? `?${qs}` : ''}`;
 }
 
 export function getSchoolAppUrl(
@@ -29,8 +30,13 @@ export function getSchoolAppUrl(
       : type === 'teacher'
       ? 'teacher-app.html'
       : 'school-website.html';
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  return `${origin}/${file}?school=${encodeURIComponent(slug)}`;
+  const relative = `./${file}?school=${encodeURIComponent(slug)}`;
+  if (typeof window === 'undefined') return relative;
+  try {
+    return new URL(relative, window.location.href).href;
+  } catch {
+    return relative;
+  }
 }
 
 export function loadSchools(): SchoolAccount[] {
@@ -145,7 +151,7 @@ export function resolveSchoolFromLocation(schools: SchoolAccount[]): SchoolAccou
 
 export function registerServiceWorker(): void {
   if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
       // ignore registration issues in restricted preview environments
     });
   }

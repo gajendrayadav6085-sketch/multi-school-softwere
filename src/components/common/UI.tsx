@@ -289,7 +289,7 @@ export function ApnaSchoolLogo({
       className={`inline-flex items-center justify-center overflow-hidden shrink-0 ${dim} ${className}`}
     >
       <img
-        src="/src/assets/images/apna_school_logo_1798421141647.jpg"
+        src="./src/assets/images/apna_school_logo_1798421141647.jpg"
         alt="Apna School Logo"
         referrerPolicy="no-referrer"
         className="w-full h-full object-cover scale-[1.52]"

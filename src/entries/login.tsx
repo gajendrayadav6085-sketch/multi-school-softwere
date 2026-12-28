@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../index.css';
 import { LoginView } from '../components/auth/AuthViews';
+import { ErrorBoundary } from '../components/common/ErrorBoundary';
 import {
   STORAGE_KEY_SESSION_ROLE,
   STORAGE_KEY_SESSION_SCHOOL,
@@ -48,7 +49,7 @@ function LoginPage() {
         } catch {
           // ignore
         }
-        window.location.href = '/super-admin.html';
+        window.location.href = './super-admin.html';
       }}
       onSchoolAdminLogin={(schoolId) => {
         try {
@@ -57,16 +58,20 @@ function LoginPage() {
         } catch {
           // ignore
         }
-        window.location.href = '/school-admin.html';
+        window.location.href = './school-admin.html';
       }}
       onBackHome={() => {
-        window.location.href = '/index.html';
+        window.location.href = './index.html';
       }}
       onCreateAccount={() => {
-        window.location.href = '/register.html';
+        window.location.href = './register.html';
       }}
     />
   );
 }
 
-createRoot(document.getElementById('root')!).render(<LoginPage />);
+createRoot(document.getElementById('root')!).render(
+  <ErrorBoundary>
+    <LoginPage />
+  </ErrorBoundary>
+);

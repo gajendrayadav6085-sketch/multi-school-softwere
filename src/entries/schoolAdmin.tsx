@@ -24,6 +24,7 @@ import {
 import { ConfirmDialog, ToastContainer } from '../components/common/UI';
 import { LoginView } from '../components/auth/AuthViews';
 import { SchoolAdminShell } from '../components/school/SchoolAdminShell';
+import { ErrorBoundary } from '../components/common/ErrorBoundary';
 
 const ONCE_ROLE_KEY = 'apna_once_login_role';
 const ONCE_SCHOOL_KEY = 'apna_once_login_school';
@@ -125,16 +126,16 @@ function SchoolAdminPage() {
             } catch {
               // ignore
             }
-            window.location.href = '/super-admin.html';
+            window.location.href = './super-admin.html';
           }}
           onSchoolAdminLogin={(schoolId) => {
             setActiveSchoolId(schoolId);
           }}
           onBackHome={() => {
-            window.location.href = '/index.html';
+            window.location.href = './index.html';
           }}
           onCreateAccount={() => {
-            window.location.href = '/register.html';
+            window.location.href = './register.html';
           }}
         />
         <ToastContainer toasts={toasts} onDismiss={(id) => setToasts((p) => p.filter((t) => t.id !== id))} />
@@ -177,21 +178,21 @@ function SchoolAdminPage() {
           } catch {
             // ignore
           }
-          window.location.href = '/super-admin.html';
+          window.location.href = './super-admin.html';
         }}
         onOpenWebsite={() => {
           if (!activeSchool.website?.slug) {
             pushToast('Create this website first from Super Admin > School Website.', 'warning');
             return;
           }
-          window.location.href = `/school-website.html?school=${encodeURIComponent(activeSchool.website.slug)}`;
+          window.location.href = `./school-website.html?school=${encodeURIComponent(activeSchool.website.slug)}`;
         }}
         onApplyForAccount={() => {
-          window.location.href = '/register.html';
+          window.location.href = './register.html';
         }}
         onLogout={() => {
           setActiveSchoolId(null);
-          window.location.href = isDemo ? '/index.html' : '/login.html';
+          window.location.href = isDemo ? './index.html' : './login.html';
         }}
         onToast={pushToast}
         onConfirm={setConfirmState}
@@ -202,4 +203,8 @@ function SchoolAdminPage() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(<SchoolAdminPage />);
+createRoot(document.getElementById('root')!).render(
+  <ErrorBoundary>
+    <SchoolAdminPage />
+  </ErrorBoundary>
+);

@@ -31,6 +31,7 @@ import {
   ToastContainer,
 } from '../components/common/UI';
 import { SchoolAdminShell } from '../components/school/SchoolAdminShell';
+import { ErrorBoundary } from '../components/common/ErrorBoundary';
 
 function SchoolLoginDesktopApp() {
   const [schools, setSchools] = useState<SchoolAccount[]>(loadSchools);
@@ -157,7 +158,7 @@ function SchoolLoginDesktopApp() {
               pushToast('Website has not been created yet by Super Admin.', 'warning');
               return;
             }
-            window.open(`/school-website.html?school=${encodeURIComponent(activeSchool.website.slug)}`, '_blank');
+            window.open(`./school-website.html?school=${encodeURIComponent(activeSchool.website.slug)}`, '_blank');
           }}
           onLogout={() => {
             setActiveSchoolId(null);
@@ -280,4 +281,8 @@ function SchoolLoginDesktopApp() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(<SchoolLoginDesktopApp />);
+createRoot(document.getElementById('root')!).render(
+  <ErrorBoundary>
+    <SchoolLoginDesktopApp />
+  </ErrorBoundary>
+);

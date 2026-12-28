@@ -18,9 +18,15 @@ export function slugifySchoolName(name: string): string {
 export function getSchoolWebsiteUrl(slug: string): string {
   const cleanSlug = slugifySchoolName(slug);
   if (typeof window === 'undefined') {
-    return `/#/school/${cleanSlug}`;
+    return `./#/school/${cleanSlug}`;
   }
-  return `${window.location.origin}/#/school/${cleanSlug}`;
+  try {
+    const base = new URL('./', window.location.href);
+    base.hash = `#/school/${cleanSlug}`;
+    return base.href;
+  } catch {
+    return `./#/school/${cleanSlug}`;
+  }
 }
 
 export function todayISO(): string {

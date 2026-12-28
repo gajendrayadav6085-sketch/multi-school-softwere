@@ -18,6 +18,7 @@ import {
 } from '../utils/cloudSync';
 import { CreateAccountView } from '../components/auth/AuthViews';
 import { ToastContainer } from '../components/common/UI';
+import { ErrorBoundary } from '../components/common/ErrorBoundary';
 
 function RegisterPage() {
   const [schools, setSchools] = useState(loadSchools);
@@ -55,10 +56,10 @@ function RegisterPage() {
         existingSchools={schools}
         onRegisterSchool={handleRegister}
         onBackHome={() => {
-          window.location.href = '/index.html';
+          window.location.href = './index.html';
         }}
         onGoLogin={() => {
-          window.location.href = '/login.html';
+          window.location.href = './login.html';
         }}
       />
       <ToastContainer toasts={toasts} onDismiss={(id) => setToasts((p) => p.filter((t) => t.id !== id))} />
@@ -66,4 +67,8 @@ function RegisterPage() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(<RegisterPage />);
+createRoot(document.getElementById('root')!).render(
+  <ErrorBoundary>
+    <RegisterPage />
+  </ErrorBoundary>
+);

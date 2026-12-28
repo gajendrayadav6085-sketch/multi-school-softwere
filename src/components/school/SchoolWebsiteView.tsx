@@ -676,7 +676,7 @@ export function SchoolWebsiteView({
                   </div>
                   <div className="flex flex-wrap gap-2.5">
                     <a
-                      href={`/student-app.html?school=${encodeURIComponent(slug)}`}
+                      href={`./student-app.html?school=${encodeURIComponent(slug)}`}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold"
                     >
                       <ExternalLink className="w-4 h-4" />
@@ -745,7 +745,7 @@ export function SchoolWebsiteView({
                   </div>
                   <div className="flex flex-wrap gap-2.5">
                     <a
-                      href={`/teacher-app.html?school=${encodeURIComponent(slug)}`}
+                      href={`./teacher-app.html?school=${encodeURIComponent(slug)}`}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold"
                     >
                       <ExternalLink className="w-4 h-4" />

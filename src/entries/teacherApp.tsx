@@ -18,6 +18,7 @@ import {
   upsertWorkspaceDebounced,
 } from '../utils/cloudSync';
 import { TeacherApp } from '../components/apps/TeacherApp';
+import { ErrorBoundary } from '../components/common/ErrorBoundary';
 
 function TeacherAppEntry() {
   const [schools, setSchools] = useState(loadSchools);
@@ -57,7 +58,7 @@ function TeacherAppEntry() {
       <div className="min-h-screen flex items-center justify-center p-6 text-center bg-slate-100">
         <div>
           <h1 className="font-display text-xl font-bold">School Not Found</h1>
-          <a href="/index.html" className="mt-4 inline-block px-4 py-2 rounded-lg bg-violet-700 text-white text-sm font-semibold">
+          <a href="./index.html" className="mt-4 inline-block px-4 py-2 rounded-lg bg-violet-700 text-white text-sm font-semibold">
             Back Home
           </a>
         </div>
@@ -83,4 +84,8 @@ function TeacherAppEntry() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(<TeacherAppEntry />);
+createRoot(document.getElementById('root')!).render(
+  <ErrorBoundary>
+    <TeacherAppEntry />
+  </ErrorBoundary>
+);

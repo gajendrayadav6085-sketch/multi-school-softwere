@@ -1,16 +1,16 @@
-const CACHE_NAME = 'school-apps-cache-v2';
+const CACHE_NAME = 'school-apps-cache-v3';
 const APP_SHELL = [
-  '/',
-  '/index.html',
-  '/school-login.html',
-  '/student-app.html',
-  '/teacher-app.html',
-  '/login.html',
-  '/school-website.html',
-  '/manifest.webmanifest',
-  '/manifest-desktop.webmanifest',
-  '/manifest-student.webmanifest',
-  '/manifest-teacher.webmanifest',
+  './',
+  './index.html',
+  './school-login.html',
+  './student-app.html',
+  './teacher-app.html',
+  './login.html',
+  './school-website.html',
+  './manifest.webmanifest',
+  './manifest-desktop.webmanifest',
+  './manifest-student.webmanifest',
+  './manifest-teacher.webmanifest',
 ];
 
 self.addEventListener('install', (event) => {
@@ -31,6 +31,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request)
       .then((res) => {
