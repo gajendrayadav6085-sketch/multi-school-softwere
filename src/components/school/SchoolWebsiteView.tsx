@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -25,6 +25,8 @@ import {
 } from '../../types';
 import { generateUid, todayISO } from '../../utils/helpers';
 import { getSchoolAppUrl } from '../../utils/storage';
+import { useSchoolBrandingAndSEO } from '../../utils/schoolBranding';
+import { PWAInstallButton } from '../../utils/usePWAInstall';
 import { Avatar, INPUT_CLASS, LABEL_CLASS, Modal } from '../common/UI';
 
 const STUDENT_APP_PLANNED = [
@@ -64,48 +66,8 @@ export function SchoolWebsiteView({
     site?.seoDescription?.trim() ||
     `Official website of ${seoTitle}. ${school.profile.address}. Online admission request, student complaint portal, and mobile apps.`;
 
-  // Inject dynamic SEO title, meta description, OpenGraph, and Schema.org School JSON-LD
-  useEffect(() => {
-    const prevTitle = document.title;
-    const prevDescEl = document.querySelector('meta[name="description"]');
-    const prevDesc = prevDescEl?.getAttribute('content') || '';
-    const prevOgTitleEl = document.querySelector('meta[property="og:title"]');
-    const prevOgTitle = prevOgTitleEl?.getAttribute('content') || '';
-    const prevOgDescEl = document.querySelector('meta[property="og:description"]');
-    const prevOgDesc = prevOgDescEl?.getAttribute('content') || '';
-
-    document.title = `${seoTitle} — Official School Website`;
-    prevDescEl?.setAttribute('content', seoDescription);
-    prevOgTitleEl?.setAttribute('content', seoTitle);
-    prevOgDescEl?.setAttribute('content', seoDescription);
-
-    const scriptId = 'school-website-jsonld';
-    let script = document.getElementById(scriptId) as HTMLScriptElement | null;
-    if (!script) {
-      script = document.createElement('script');
-      script.id = scriptId;
-      script.type = 'application/ld+json';
-      document.head.appendChild(script);
-    }
-    script.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'School',
-      name: seoTitle,
-      description: seoDescription,
-      address: school.profile.address,
-      telephone: school.profile.mobile,
-      email: school.profile.email,
-      url: window.location.href,
-    });
-
-    return () => {
-      document.title = prevTitle;
-      prevDescEl?.setAttribute('content', prevDesc);
-      prevOgTitleEl?.setAttribute('content', prevOgTitle);
-      prevOgDescEl?.setAttribute('content', prevOgDesc);
-      document.getElementById(scriptId)?.remove();
-    };
-  }, [seoTitle, seoDescription, school.profile.address, school.profile.mobile, school.profile.email]);
+  // Dynamic per-school Google Search SEO, Schema.org JSON-LD, favicon, and branded PWA app logo/name
+  useSchoolBrandingAndSEO(school, 'website');
 
   // Admission request state
   const [admName, setAdmName] = useState('');
@@ -268,14 +230,21 @@ export function SchoolWebsiteView({
             <a href="#school-apps" className="hover:text-blue-700 dark:hover:text-blue-400 whitespace-nowrap">Apps</a>
           </nav>
 
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Back
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton
+              appName={seoTitle}
+              compact
+              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold px-3 py-2 text-xs transition-colors cursor-pointer whitespace-nowrap"
+            />
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Back
+            </button>
+          </div>
         </div>
       </header>
 

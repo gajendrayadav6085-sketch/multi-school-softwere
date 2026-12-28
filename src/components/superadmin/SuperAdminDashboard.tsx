@@ -910,7 +910,7 @@ export function SuperAdminDashboard({
                         Generated URL: {previewUrl}
                       </p>
                       <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                        SEO tags &amp; Schema.org School metadata are automatically added for this exact name. For real Google Search ranking, connect a live public domain and submit the site in Google Search Console.
+                        This exact name is automatically used for the website <code>&lt;title&gt;</code>, Schema.org School &amp; WebSite Google Search tags, and the downloaded Student/Teacher/Website app name (paired with the school&apos;s uploaded logo). Submit your live URL in Google Search Console for Google indexing.
                       </p>
                     </div>
 

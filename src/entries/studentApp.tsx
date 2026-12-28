@@ -16,6 +16,7 @@ import {
 } from '../utils/cloudSync';
 import { StudentApp } from '../components/apps/StudentApp';
 import { ErrorBoundary } from '../components/common/ErrorBoundary';
+import { useSchoolBrandingAndSEO } from '../utils/schoolBranding';
 
 function StudentAppEntry() {
   const [schools, setSchools] = useState(loadSchools);
@@ -43,9 +44,10 @@ function StudentAppEntry() {
     };
   }, []);
 
+  useSchoolBrandingAndSEO(school, 'student');
+
   useEffect(() => {
     if (!school) return;
-    document.title = `${school.website?.seoTitle || school.profile.schoolName} — Student App`;
     return subscribeToWorkspace(school.id, (nextWs) => {
       setWorkspaces((prev) => ({ ...prev, [school.id]: nextWs }));
     });

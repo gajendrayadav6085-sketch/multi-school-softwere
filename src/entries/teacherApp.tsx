@@ -19,6 +19,7 @@ import {
 } from '../utils/cloudSync';
 import { TeacherApp } from '../components/apps/TeacherApp';
 import { ErrorBoundary } from '../components/common/ErrorBoundary';
+import { useSchoolBrandingAndSEO } from '../utils/schoolBranding';
 
 function TeacherAppEntry() {
   const [schools, setSchools] = useState(loadSchools);
@@ -43,9 +44,10 @@ function TeacherAppEntry() {
     };
   }, []);
 
+  useSchoolBrandingAndSEO(school, 'teacher');
+
   useEffect(() => {
     if (!school) return;
-    document.title = `${school.website?.seoTitle || school.profile.schoolName} — Teacher & Principal App`;
     return subscribeToWorkspace(school.id, (nextWs) => {
       setWorkspaces((prev) => ({ ...prev, [school.id]: nextWs }));
     });

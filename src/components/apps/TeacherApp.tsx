@@ -229,7 +229,7 @@ export function TeacherApp({
                 <ArrowLeft className="w-3.5 h-3.5" />
                 School Website
               </a>
-              <PWAInstallButton appName="Teacher App" compact />
+              <PWAInstallButton appName={`${schoolName}`} compact />
             </div>
             <div className="flex items-center gap-3.5">
               <Avatar
@@ -686,7 +686,7 @@ export function TeacherApp({
               </p>
             </div>
           </div>
-          <PWAInstallButton appName="Teacher App" compact />
+          <PWAInstallButton appName={`${schoolName}`} compact />
         </div>
       </header>
 
