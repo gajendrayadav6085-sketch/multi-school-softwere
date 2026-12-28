@@ -1,23 +1,19 @@
 # Apna School — Multi School Management System
 
-This project is a multi-page **React + Vite + TypeScript + Tailwind CSS** web application with optional **Supabase PostgreSQL** cloud sync.
+Ready to open directly on **GitHub Pages (Deploy from a branch)**, Vercel, Netlify, or local preview.
 
-## 1. GitHub Pages Deployment (No White Screen)
+## 1. GitHub Pages — Deploy from a Branch (Easiest, Zero Secrets Needed)
 
-Do **not** deploy directly from the root branch (raw `index.html` points to `/src/main.tsx`, which browsers cannot run directly). Instead, use the included GitHub Actions workflow (`.github/workflows/deploy-pages.yml`):
+Every `npm run build` automatically mirrors the compiled static site into the **`docs/`** folder (including `.nojekyll` and relative `./` paths).
 
-1. Open your GitHub repository → **Settings** → **Pages**.
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. (Optional — for live Supabase sync) Go to **Settings → Secrets and variables → Actions → New repository secret** and add:
-   - `VITE_SUPABASE_URL` — your Supabase project URL
-   - `VITE_SUPABASE_ANON_KEY` — your public Supabase **anon** key (never use the service/secret key)
-4. Push to `main` (or trigger **Actions → Deploy Apna School to GitHub Pages → Run workflow**).
+1. Go to your GitHub repository → **Settings** → **Pages**.
+2. Under **Build and deployment → Source**, keep **Deploy from a branch**.
+3. Choose branch **`main`** and folder **`/docs`** (or even **`/(root)`** — root pages automatically forward to `docs/` on GitHub Pages) and click **Save**.
 
-## 2. Vercel / Netlify Deployment
+## 2. Optional: GitHub Actions / Vercel / Netlify
 
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
-- **Environment variables (optional):** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+- **GitHub Actions:** Choose **Source: GitHub Actions** to use `.github/workflows/deploy-pages.yml` (add `VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY` in Actions Secrets).
+- **Vercel / Netlify:** Build command `npm run build`, output directory `dist`.
 
 ## 3. Run Locally After Downloading
 
@@ -27,11 +23,4 @@ npm run build
 npm run preview
 ```
 
-For development mode:
-
-```bash
-npm install
-npm run dev
-```
-
-Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to connect to Supabase.
+(Or serve the ready-made `docs/` folder with VS Code Live Server or `npx serve docs`.)

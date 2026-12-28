@@ -13,5 +13,27 @@
   <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
     <div id="root"></div>
     <script type="module" src="/src/entries/register.tsx"></script>
+    <script>
+      (function () {
+        var mod = document.querySelector('script[type="module"][src^="/src/"]');
+        if (!mod) return;
+        var loc = window.location;
+        var p = loc.pathname || '';
+        if (p.indexOf('/docs/') !== -1) return;
+        var last = p.split('/').pop() || '';
+        var isFile = /\.[a-z0-9]+$/i.test(last);
+        var page = isFile ? last : 'index.html';
+        var dir = p.endsWith('/') ? p : (isFile ? p.replace(/[^/]*$/, '') : p + '/');
+        var go = function () {
+          var target = loc.protocol === 'file:' ? './docs/' + page : dir + 'docs/' + page;
+          loc.replace(target + loc.search + loc.hash);
+        };
+        if (loc.protocol === 'file:' || loc.hostname.endsWith('.github.io')) {
+          go();
+          return;
+        }
+        mod.addEventListener('error', go);
+      })();
+    </script>
   </body>
 </html>
